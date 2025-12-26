@@ -1,0 +1,21 @@
+- Dependencies and compilation 
+ - Install emp-tool, emp-ot and their dependencies via the instructions from https://github.com/emp-toolkit/emp-readme#installation.
+ - cd vole
+ - cmake .
+ - make -j4
+ - sudo make install
+ - cd ..
+ - cmake .
+ - make -j4
+
+- Test
+The end-to-end test is bin/test_zk_protocol. The usage is bin/test_zk_protocol PARTY PORT LOG_BATCH NUM_THREADS REPEAT.
+ - PARTY: prover(1) or verifier(2)
+ - PORT: any port (1024~65535)
+ - LOG_BATCH: log(B), where B is the number of SIMD circuits.
+ - NUM_THREADS: number of threads
+ - REPEAT: the total number of gates is (B X REPEAT X 2^14)
+Example for running a SIMD circuit with B=2^10 and |C|=2^20, with a total of 2^30 gates.
+ - At one terminal, run bin/test_zk_protocol 1 12345 10 8 64
+ - At another terminal, run bin/test_zk_protocol 2 12345 10 8 64
+If need to test in two machines (each represent prover or verifier), modify the IP address at line 99 of verifier's test/zk_protocol.cpp.
